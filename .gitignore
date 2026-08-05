@@ -1,0 +1,20 @@
+# Target folder containing compiled Java classes
+backend/target/
+
+# Node modules containing frontend dependencies
+frontend/node_modules/
+
+# IDE specific files
+.metadata/
+*.tmp
+*.bak
+*.swp
+*~
+.classpath
+.project
+.settings/
+.vscode/
+
+# Sensitive configuration files containing passwords/API keys
+*.env
+application-local.properties
