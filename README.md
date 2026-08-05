@@ -1,0 +1,22 @@
+# Alpha Marketplace 
+
+A complete, enterprise-grade e-commerce monorepo application built from scratch.
+
+##  Project Architecture & Tech Stack
+- **Backend:** Java 21 (LTS), Spring Boot 3.x, Maven
+- **Database:** PostgreSQL (Relational Database)
+- **Frontend:** React (Vite) + Tailwind CSS (Planned next)
+- **Security:** Managed via Environment Variables (`${DB_PASSWORD}`)
+
+##  Completed Milestones & System Decisions
+1. **Monorepo Structure Setup:** Root folder created with isolated `/backend` subdirectory.
+2. **Git Version Control Gitignore Rules:** Configured global tracking and security boundaries (`.gitignore`) to hide compiled folders and sensitive configurations.
+3. **Database Handshake:** Established stable connection between Spring Data JPA and local `alpha_marketplace_db`.
+4. **Health Check API:** Created `HealthCheckController` exposing `GET /api/health` returning confirmation strings.
+5. **Database Model Design:** Developed professional `Product` Entity using `BigDecimal` for currency calculation safety.
+6. **Data Access Bridge (Repository Layer):** Implemented `ProductRepository` extending `JpaRepository` for codeless CRUD operations.
+7. **Automated Database Seeding:** Created `DataInitializer` component to automatically populate mock catalog items on startup.
+
+##  Current Session Progress (Save State)
+- **Last Action:** Successfully seeded three enterprise-grade product rows into the PostgreSQL database.
+- **Next Task:** Create a Product API Controller to fetch these seeded products and serve them over the web via JSON.
