@@ -16,7 +16,12 @@ A complete, enterprise-grade e-commerce monorepo application built from scratch.
 5. **Database Model Design:** Developed professional `Product` Entity using `BigDecimal` for currency calculation safety.
 6. **Data Access Bridge (Repository Layer):** Implemented `ProductRepository` extending `JpaRepository` for codeless CRUD operations.
 7. **Automated Database Seeding:** Created `DataInitializer` component to automatically populate mock catalog items on startup.
+8. **Product Catalog API Endpoint:** Created `ProductController` exposing `GET /api/products` returning the full database product list as a structured JSON array.
 
 ##  Current Session Progress (Save State)
 - **Last Action:** Successfully seeded three enterprise-grade product rows into the PostgreSQL database.
 - **Next Task:** Create a Product API Controller to fetch these seeded products and serve them over the web via JSON.
+
+##  Current Session Progress (Save State)
+- **Last Action:** Verified product JSON payload outputs correctly at `http://localhost:8080/api/products`.
+- **Next Task:** Initialize the frontend workspace directory using React, Vite, and Tailwind CSS.
