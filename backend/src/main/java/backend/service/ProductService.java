@@ -25,4 +25,17 @@ public class ProductService {
         return productRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Product not found with ID: " + id));
     }
+    
+ // Business Logic: Save a brand new product securely into PostgreSQL
+    public Product createProduct(Product product) {
+        // Enforce basic business rule safeguards before saving
+        if (product.getName() == null || product.getName().trim().isEmpty()) {
+            throw new IllegalArgumentException("Product name cannot be empty or blank.");
+        }
+        if (product.getPrice() == null || product.getPrice().compareTo(java.math.BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Product price must be a valid positive amount.");
+        }
+        
+        return productRepository.save(product);
+    }
 }
