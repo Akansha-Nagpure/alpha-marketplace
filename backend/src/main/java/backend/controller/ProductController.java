@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/products")
+@RequestMapping("/api/products")
 @CrossOrigin(origins = "http://localhost:5173")  // allows our react app to talk to this api perfectly
 
 public class ProductController {
@@ -22,6 +22,11 @@ public class ProductController {
 		//this.productRepository = null;
 		this.productService = productService;
 	}
+	
+	@GetMapping
+    public List<Product> getAllProducts() {
+        return productService.getAllProducts();
+    }
 	
 	@GetMapping("/{id}")
 	public Product getProductById(@PathVariable Long id){
