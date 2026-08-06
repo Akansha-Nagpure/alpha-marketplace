@@ -1,9 +1,10 @@
 package backend.controller;
 
 import backend.model.Product;
-import backend.repository.ProductRepository;
+import backend.service.ProductService;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -14,16 +15,17 @@ import java.util.List;
 
 public class ProductController {
 	
-	private final ProductRepository productRepository;
+	private final ProductService productService;
 	
 	// constructor injection
-	public ProductController(ProductRepository productRepository){
-		this.productRepository = productRepository;
+	public ProductController(ProductService productService){
+		//this.productRepository = null;
+		this.productService = productService;
 	}
 	
-	@GetMapping
-	public List<Product> getAllProducts(){
-		return productRepository.findAll();
+	@GetMapping("/{id}")
+	public Product getProductById(@PathVariable Long id){
+		return productService.getProductById(id);
 	}
 
 }

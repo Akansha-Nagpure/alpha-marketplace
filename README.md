@@ -20,6 +20,7 @@ A complete, enterprise-grade e-commerce monorepo application built from scratch.
 9. **React Workspace Initialization:** Scaffolding complete for modern frontend via Vite engine.
 10. **Tailwind v4 Integration:** Engineered bleeding-edge UI configuration using modern PostCSS compilation layers (`@tailwindcss/postcss`).
 11. **Full-Stack Integration (CORS Bypass):** Implemented `@CrossOrigin` security handshake rules on the backend and mapped runtime `useState`/`useEffect` consumption hooks on React to draw database information into UI layout matrix panels.
+12. **Service Layer & Exception Framework:** Abstracted business operations into `ProductService` and engineered a web-annotated `ResourceNotFoundException` module to handle missing records with native HTTP 404 status codes.
 
 ##  Current Session Progress (Save State)
 - **Last Action:** Successfully seeded three enterprise-grade product rows into the PostgreSQL database.
@@ -37,3 +38,6 @@ A complete, enterprise-grade e-commerce monorepo application built from scratch.
 - **Last Action:** Successfully synchronized full database product data stream mapping across ports `8080` and `5173`.
 - **Next Task:** Build the structural Service Layer in Java to house clean business validation logic rules.
 
+##  Current Session Progress (Save State)
+- **Last Action:** Verified single-item filtering (`/api/products/1`) and exception routing handles safely on port `8080`.
+- **Next Task:** Expand backend functionality to support adding new items or build interactive interface features on the frontend.
