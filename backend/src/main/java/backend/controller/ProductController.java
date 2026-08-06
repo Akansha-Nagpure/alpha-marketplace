@@ -2,6 +2,7 @@ package backend.controller;
 
 import backend.model.Product;
 import backend.repository.ProductRepository;
+import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -9,12 +10,13 @@ import java.util.List;
 
 @RestController
 @RequestMapping("api/products")
+@CrossOrigin(origins = "http://localhost:5173")  // allows our react app to talk to this api perfectly
 
 public class ProductController {
 	
 	private final ProductRepository productRepository;
 	
-	// contructor injection
+	// constructor injection
 	public ProductController(ProductRepository productRepository){
 		this.productRepository = productRepository;
 	}
