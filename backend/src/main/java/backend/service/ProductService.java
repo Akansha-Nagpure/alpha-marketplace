@@ -38,4 +38,11 @@ public class ProductService {
         
         return productRepository.save(product);
     }
+    
+    public void deleteProduct(Long id) {
+    	Product product = productRepository.findById(id)
+    			.orElseThrow(() -> new ResourceNotFoundException("Cannot delete. Product not found with ID: " +id));
+    	
+    	productRepository.delete(product);
+    }
 }

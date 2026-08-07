@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import java.util.List;
 
 @RestController
@@ -39,6 +40,12 @@ public class ProductController {
 	@PostMapping
 	public Product createProduct(@RequestBody Product product) {
 		return productService.createProduct(product);
+	}
+	
+	@DeleteMapping("/{id}")
+	public org.springframework.http.ResponseEntity<Void> deleteProduct(@PathVariable Long id){
+		productService.deleteProduct(id);
+		return org.springframework.http.ResponseEntity.noContent().build();
 	}
 
 }

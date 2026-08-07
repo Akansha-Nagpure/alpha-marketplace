@@ -1,27 +1,18 @@
 import React, { useState, useEffect } from 'react';
 
 function App() {
-  // 1. Core System Data States
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // 2. Interactive Filtering States
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedStockFilter, setSelectedStockFilter] = useState('all');
 
-  // 3. New Product Creation Form States
   const [showForm, setShowForm] = useState(false);
-  const [newProduct, setNewProduct] = useState({
-    name: '',
-    description: '',
-    price: '',
-    stockQuantity: ''
-  });
+  const [newProduct, setNewProduct] = useState({ name: '', description: '', price: '', stockQuantity: '' });
   const [formSubmitLoading, setFormSubmitLoading] = useState(false);
   const [formError, setFormError] = useState(null);
 
-  // 4. API Core Synchronizer (Fetches catalog from Java)
   const fetchInventory = () => {
     setLoading(true);
     fetch('http://localhost:8080/api/products')
@@ -45,7 +36,23 @@ function App() {
     fetchInventory();
   }, []);
 
-  // 5. Computed State (Filters the local array instantly in browser memory)
+  // Execute Dynamic Delete API Callback Operation
+  const handleDeleteProduct = (id) => {
+    if (window.confirm('Are you absolutely sure you want to delete this product profile out of database storage?')) {
+      fetch(`http://localhost:8080/api/products/${id}`, {
+        method: 'DELETE',
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error('Failed to process inventory removal command.');
+          }
+          // Dynamic state filter update - removes item out of browser memory instantly
+          setProducts((prevProducts) => prevProducts.filter((p) => p.id !== id));
+        })
+        .catch((err) => alert(err.message));
+    }
+  };
+
   const filteredProducts = products.filter((product) => {
     const matchesSearch =
       product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -61,16 +68,11 @@ function App() {
     return matchesSearch && matchesStock;
   });
 
-  // 6. Handle Form Inputs Typing Mappings
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setNewProduct((prev) => ({
-      ...prev,
-      [name]: value
-    }));
+    setNewProduct((prev) => ({ ...prev, [name]: value }));
   };
 
-  // 7. Execute Full-Stack POST Network Submission
   const handleFormSubmit = (e) => {
     e.preventDefault();
     setFormError(null);
@@ -84,9 +86,7 @@ function App() {
 
     fetch('http://localhost:8080/api/products', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         name: newProduct.name,
         description: newProduct.description,
@@ -122,7 +122,7 @@ function App() {
         </div>
         <button
           onClick={() => setShowForm(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-200 shadow-lg shadow-blue-600/20 active:scale-95 cursor-pointer flex items-center gap-2"
+          className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all duration-200 shadow-lg cursor-pointer flex items-center gap-2"
         >
           <span>➕</span> Add New Product
         </button>
@@ -157,7 +157,7 @@ function App() {
         </div>
       </section>
 
-      {/* Interactive Modal Drawer Form Popup */}
+      {/* Interactive Modal Form Popup */}
       {showForm && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
           <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
@@ -165,7 +165,7 @@ function App() {
             <p className="text-sm text-slate-400 mb-6">Submit data layers directly to PostgreSQL storage.</p>
 
             {formError && (
-              <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-3 rounded-xl mb-4 text-xs font-semibold">
+              <div className="bg-rose-500/10 text-rose-400 p-3 rounded-xl mb-4 text-xs font-semibold">
                 ⚠️ Error: {formError}
               </div>
             )}
@@ -183,20 +183,18 @@ function App() {
                   required
                 />
               </div>
-
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Description</label>
                 <textarea
                   name="description"
                   value={newProduct.description}
                   onChange={handleInputChange}
-                  placeholder="Provide rich details about technical parameters..."
+                  placeholder="Provide rich details..."
                   rows="3"
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 placeholder-slate-600 focus:outline-none focus:border-blue-500/50 resize-none"
                   required
                 ></textarea>
               </div>
-
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Price (INR)</label>
@@ -226,19 +224,18 @@ function App() {
                   />
                 </div>
               </div>
-
               <div className="flex gap-3 justify-end pt-4 border-t border-slate-800/60 mt-6">
                 <button
                   type="button"
                   onClick={() => setShowForm(false)}
-                  className="bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+                  className="bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-sm px-4 py-2.5 rounded-xl cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={formSubmitLoading}
-                  className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition-colors cursor-pointer"
+                  className="bg-emerald-600 hover:bg-emerald-700 disabled:bg-emerald-800/40 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all shadow-lg cursor-pointer"
                 >
                   {formSubmitLoading ? 'Saving data...' : 'Save Product'}
                 </button>
@@ -251,7 +248,7 @@ function App() {
       {/* Main Grid View */}
       <main className="max-w-6xl mx-auto">
         {loading && (
-          <div className="text-center py-16 text-slate-400 text-sm">Loading catalog...</div>
+          <div className="text-center text-slate-400 py-12 animate-pulse">Loading catalog...</div>
         )}
 
         {error && (
@@ -271,9 +268,15 @@ function App() {
                     key={product.id}
                     className="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg hover:border-blue-500/40 transition-colors"
                   >
-                    <div className="flex justify-between items-start mb-2">
+                    <div className="flex justify-between items-start mb-2 gap-2">
                       <h3 className="text-lg font-bold text-slate-100">{product.name}</h3>
-                      <span className="text-xs text-slate-500">ID: #{product.id}</span>
+                      <button
+                        onClick={() => handleDeleteProduct(product.id)}
+                        className="text-slate-500 hover:text-rose-400 p-1.5 rounded-lg bg-slate-950/40 border border-slate-800/80 hover:border-rose-500/20 transition-all cursor-pointer shrink-0"
+                        title="Delete Item"
+                      >
+                        🗑️
+                      </button>
                     </div>
                     <p className="text-sm text-slate-400 mb-4 line-clamp-2">{product.description}</p>
                     <div className="flex justify-between items-center pt-3 border-t border-slate-800">
